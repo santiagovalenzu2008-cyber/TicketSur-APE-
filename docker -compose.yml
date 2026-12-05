@@ -1,0 +1,31 @@
+version: "3.9"
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+      depends_on:
+        - db
+      networks:
+        - red_logs
+
+        db:
+          image: mysql:5.7
+          enviroment:
+          MYSQL_ROOT_PASSWORD: ticketsur123
+          MYSQL_DATABASE: ticketsur
+          volumes:
+            - datos_logs:/var/lib/mysql
+            - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+          networks:
+            - red_logs
+
+        networks:
+          red_logs
+
+      networks:
+        - red_logs:
+
+      volumes:
+        datos_logs:
+    
