@@ -23,8 +23,8 @@ services:
       - red_logs
       
 networks:
-      - red_logs:
+  red_logs:
 
 volumes:
-      datos_logs:
+  datos_logs:
     
