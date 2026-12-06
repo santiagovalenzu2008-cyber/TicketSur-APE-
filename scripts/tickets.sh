@@ -1,3 +1,4 @@
+
 CONTENEDOR="ticketsur_db"
 CLAVE="ticketsur123"
 BASE="ticketsur"
@@ -14,7 +15,7 @@ sql_tabla() {
     docker exec -e MYSQL_PWD="$CLAVE" "$CONTENEDOR" mysql -uroot "$BASE" -t -e "$1"
 }
 
-{
+registrar() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOG"
 }
 
