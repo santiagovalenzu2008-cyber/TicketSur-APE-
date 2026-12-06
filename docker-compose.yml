@@ -3,31 +3,28 @@ services:
   web:
     build: .
     ports:
-        - "8080:80"
-      volumes:
-        - ./web:/var/www/html:Z
-      depends_on:
-        - db
-      networks:
-        - red_logs
-   db:
-      image: mysql:5.7
-      container_name: ticketsur_db
-      environment:
-        MYSQL_ROOT_PASSWORD: ticketsur123
-        MYSQL_DATABASE: ticketsur
-      volumes:
-        - datos_logs:/var/lib/mysql
-        - ./init.sql:/docker-entrypoint-initdb.d/init.sql:Z
-      networks:
-        - red_logs
+      - "8080:80"
+    volumes:
+      - ./web:/var/www/html:Z
+    depends_on:
+      - db
+    networks:
+      - red_logs
+  db:
+    image: mysql:5.7
+    container_name: ticketsur_db
+    environment:
+      MYSQL_ROOT_PASSWORD: ticketsur123
+      MYSQL_DATABASE: ticketsur
+    volumes:
+      - datos_logs:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:Z
+    networks:
+      - red_logs
+      
+networks:
+      - red_logs:
 
-      networks:
-        red_logs
-
-      networks:
-        - red_logs:
-
-      volumes:
-        datos_logs:
+volumes:
+      datos_logs:
     
