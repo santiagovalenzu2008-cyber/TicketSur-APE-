@@ -18,7 +18,7 @@ $resultado = $conexion->query("SELECT id, cliente, problema, estado, fecha FROM 
   <meta charset="UTF-8">
   <title>Tickets abiertos - Ticketsur</title>
   <style>
-    table { border-collapse; width: 100%; }
+    table { border-collapse: collapse; width: 100%; }
            th, td {border: 1px solid #999; padding: 8px 12px; text-align: left; }
            th { background-color: #222; color: #fff; }
   </style>
