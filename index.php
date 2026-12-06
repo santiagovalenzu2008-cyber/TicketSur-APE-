@@ -4,9 +4,9 @@ $user = "root";
 $pass = "ticketsur123";
 $db = "ticketsur";
 
-$conexion = new mysqli(host, $user, $pass, $db);
+$conexion = new mysqli($host, $user, $pass, $db);
 if ($conexion->connect_error){
-  die("Error de conexión: " . $conexión->connect_error);
+  die("Error de conexión: " . $conexion->connect_error);
 }
 
 $resultado = $conexion->query("SELECT id, cliente, problema, estado, fecha FROM tickets where estado = 'abierto' ORDER BY fecha DESC");
@@ -19,14 +19,14 @@ $resultado = $conexion->query("SELECT id, cliente, problema, estado, fecha FROM 
   <title>Tickets abiertos - Ticketsur</title>
   <style>
     table { border-collapse; width: 100%; }
-           th, td {border: lpx solid #999; padding; 8px 12px; text-align: left; }
+           th, td {border: 1px solid #999; padding: 8px 12px; text-align: left; }
            th { background-color: #222; color: #fff; }
   </style>
 </head>
 <body>
     <h1>Ticketsur - Tickets abiertos</h1>
     <table>
-      <tr><th>ID</th><th>Cliente</th><tr>Problema</tr><th>Estado</th><th>Fecha</th></tr>
+      <tr><th>ID</th><th>Cliente</th><th>Problema</th><th>Estado</th><th>Fecha</th></tr>
       <?php while ($fila = $resultado->fetch_assoc()): ?>
       <tr>
           <td><?= $fila['id']?></td>
