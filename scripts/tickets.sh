@@ -6,7 +6,9 @@ BASE="ticketsur"
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="$DIR/logs/tickets.log"
 mkdir -p "$DIR/logs"
-
+registrar() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOG"
+}
 sql() {
     docker exec -e MYSQL_PWD="$CLAVE" "$CONTENEDOR" mysql -uroot "$BASE" -N -s -e "$1"
 }
