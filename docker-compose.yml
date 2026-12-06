@@ -4,6 +4,8 @@ services:
     build: .
     ports:
       - "8080:80"
+       volumes:
+      - ./web:/var/www/html:Z
       depends_on:
         - db
       networks:
@@ -11,6 +13,8 @@ services:
 
         db:
           image: mysql:5.7
+          container_name: ticketsur_db
+          restart: unless-stopped
           environment:
           MYSQL_ROOT_PASSWORD: ticketsur123
           MYSQL_DATABASE: ticketsur
