@@ -107,7 +107,7 @@ while true; do
         2) baja ;;
         3) modificacion ;;
         4) listado ;;
-        5) registrar "SALIDA"; echo "Chau."; exit 0 ;;
+        5) registrar "SALIDA"; echo "Chau"; exit 0 ;;
         *) echo "Opción inválida." ;;
     esac
 done
