@@ -14,13 +14,12 @@ services:
         db:
           image: mysql:5.7
           container_name: ticketsur_db
-          restart: unless-stopped
           environment:
           MYSQL_ROOT_PASSWORD: ticketsur123
           MYSQL_DATABASE: ticketsur
           volumes:
             - datos_logs:/var/lib/mysql
-            - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+            - ./init.sql:/docker-entrypoint-initdb.d/init.sql:Z
           networks:
             - red_logs
 
