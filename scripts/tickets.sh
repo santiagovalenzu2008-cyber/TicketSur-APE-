@@ -1,3 +1,4 @@
+#!/bin/bash
 
 CONTENEDOR="ticketsur_db"
 CLAVE="ticketsur123"
@@ -6,9 +7,7 @@ BASE="ticketsur"
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="$DIR/logs/tickets.log"
 mkdir -p "$DIR/logs"
-registrar() {
-    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOG"
-}
+
 sql() {
     docker exec -e MYSQL_PWD="$CLAVE" "$CONTENEDOR" mysql -uroot "$BASE" -N -s -e "$1"
 }
@@ -94,7 +93,6 @@ listado() {
     registrar "LISTADO"
 }
 
-# --- Menú principal ---
 while true; do
     echo
     echo "===== TicketSur - Tickets ====="
@@ -109,7 +107,7 @@ while true; do
         2) baja ;;
         3) modificacion ;;
         4) listado ;;
-        5) registrar "SALIDA"; echo "Chau"; exit 0 ;;
+        5) registrar "SALIDA"; echo "Chau."; exit 0 ;;
         *) echo "Opción inválida." ;;
     esac
 done
